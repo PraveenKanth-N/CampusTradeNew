@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Promotions | CampusTrade+</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='lsms.css') }}">
+</head>
+<body>
+  <header>
+    <a href="{{ url_for('home') }}">🏠 Home</a>
+    <a href="{{ url_for('admin') }}">⬅ Back to Admin</a>
+  </header>
+
+  <h2>📣 Dealer Promotions</h2>
+
+  <section class="grid">
+    {% for promo in promos %}
+    <div class="card">
+      <p><strong>Dealer:</strong> {{ promo['dealer_name'] }}</p>
+      <p><strong>Item:</strong> {{ promo['item_name'] }}</p>
+      <p><strong>Proof:</strong></p>
+      <img src="{{ url_for('static', filename='uploads/' + promo['proof_path']) }}" 
+           alt="proof" style="width:100%;border-radius:8px;">
+      {% if promo['approved'] == 0 %}
+      <a href="/admin/approve_promo/{{ promo['id'] }}" class="btn-primary">Approve Promotion</a>
+      {% else %}
+      <p style="color:#4ade80;">✅ Approved</p>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </section>
+</body>
+</html>

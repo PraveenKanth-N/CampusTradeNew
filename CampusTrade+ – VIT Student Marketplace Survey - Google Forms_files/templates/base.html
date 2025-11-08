@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CampusTrade+</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='lsms.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">CampusTrade+</div>
+    <div class="nav-links">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('buyer') }}">Buyer</a>
+      <a href="{{ url_for('seller') }}">Seller</a>
+      <a href="{{ url_for('dealer') }}">Dealer</a>
+      <a href="{{ url_for('admin') }}">Admin</a>
+      {% if 'user_id' in session %}
+        <a href="{{ url_for('logout') }}" class="btn">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}" class="btn">Login</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  {% block content %}{% endblock %}
+
+  <footer>
+    <p>© 2025 CampusTrade+ | Built for VIT Students</p>
+  </footer>
+</body>
+</html>

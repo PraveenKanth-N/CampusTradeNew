@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-container">
+  <h2>🔐 Login</h2>
+  {% for cat, msg in get_flashed_messages(with_categories=true) %}
+  <p class="flash {{ cat|lower }}">{{ msg }}</p>
+  {% endfor %}
+  <form method="POST" action="/login">
+    <label>Email (VIT ID):</label>
+    <input type="email" name="email" placeholder="example@vitstudent.ac.in" required>
+
+    <label>Password:</label>
+    <input type="password" name="password" required>
+
+    <button type="submit" class="btn-primary">Login</button>
+  </form>
+  <p class="switch">Don’t have an account? <a href="{{ url_for('register') }}">Register</a></p>
+</div>
+{% endblock %}

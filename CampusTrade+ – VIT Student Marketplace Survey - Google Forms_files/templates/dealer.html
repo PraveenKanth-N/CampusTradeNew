@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="hero small">
+  <h2>🎯 Dealer Panel</h2>
+  <p>Promote verified items to earn CampusCoins and rewards.</p>
+</section>
+
+<section class="grid">
+  <div class="card">
+    <h3>⭐ Your Coins: <span id="coin-count">{{ coins }}</span></h3>
+    <p>Promote items to earn CampusCoins!</p>
+  </div>
+
+  <div class="card">
+    <h3>🏅 Top Dealers</h3>
+    <ol>
+      <li>Kishore B – 120 coins</li>
+      <li>Rahul S – 110 coins</li>
+      <li>Meena R – 95 coins</li>
+    </ol>
+  </div>
+</section>
+
+{% if approved == 1 %}
+<section class="hero small">
+  <h2>📢 Promote Items</h2>
+  <p>Upload proof after promoting verified items on social media.</p>
+</section>
+
+<div class="form-container">
+  <form method="POST" enctype="multipart/form-data">
+    {% for cat, msg in get_flashed_messages(with_categories=true) %}
+      <p class="flash {{ cat }}">{{ msg }}</p>
+    {% endfor %}
+    <label>Select Approved Item:</label>
+    <select name="item_id" required>
+      <option value="">-- Choose an item --</option>
+      {% for item in items %}
+        <option value="{{ item[0] }}">{{ item[1] }}</option>
+      {% endfor %}
+    </select>
+
+    <label>Upload Proof Image:</label>
+    <input type="file" name="proof" accept="image/*" required>
+
+    <button type="submit" class="btn-primary">Submit Proof</button>
+  </form>
+</div>
+{% else %}
+<section class="hero small">
+  <p style="color:#facc15;">Your dealer account is awaiting admin approval.</p>
+</section>
+{% endif %}
+
+{% endblock %}

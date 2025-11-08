@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <h2>Buy • Sell • Earn • Connect</h2>
+  <p>A verified campus marketplace for VIT students.<br>Only @vitstudent.ac.in logins are allowed for safety and authenticity.</p>
+  <a href="{{ url_for('login') }}" class="btn-primary">Get Started</a>
+</section>
+
+<section class="features">
+  <div class="card">
+    <h3>🔒 Verified Login</h3>
+    <p>Only VIT student emails allowed. Stay secure and connected.</p>
+  </div>
+  <div class="card">
+    <h3>🛍 Smart Marketplace</h3>
+    <p>Buy & sell books, electronics, fashion, and more within campus.</p>
+  </div>
+  <div class="card">
+    <h3>🏆 Dealer Rewards</h3>
+    <p>Promote products, earn coins, and redeem exciting rewards!</p>
+  </div>
+</section>
+{% endblock %}
